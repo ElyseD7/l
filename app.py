@@ -1,14 +1,12 @@
 import pygame
 import PIL
 import time
-import tkinter as ttk
+from tkinter import ttk
 pygame.init()
 
 from PIL import Image, ImageTk
 
 import tkinter as tk
-
-
 
 def play(x, y):
     pygame.mixer.music.load(x)
@@ -28,34 +26,42 @@ tk.Label(window, text="MP3 Player", bg="lightblue", font=("Arial", 16)).pack(fil
 image_label = tk.Label(window)
 image_label.pack(pady=10)
 
-root = Tk()
 
-frm = ttk.Frame(root, padding = 10)
+frm = ttk.Frame(window, padding = 10)
 frm.grid()
-ttk.Label(frm, text = "Jackson")grid.(column = 0 row = 0)
+ttk.Label(frm, text = "Jackson").grid(column = 0, row = 1)
 
-def plays():
-    print('test')
-ttk.Button(frm, text = 'Michael Jackson').grid(column = 0 row = 0)
 
-songs = ["bad.mp3", "offthewall.mp3", "rockmyworld.mp3"]
-for i in range(len(songs)):
-    print(f'{songs[i]} {i+1}')
-    label = tk.Label(window, )
+ttk.Button(frm, text = 'Michael Jackson').grid(column = 0, row = 0)
 
-x = int(input('Select a song '))
-if x == 1:
-    img = Image.open("bad.jpg")
-    img.show()
-    play("bad.mp3")
-elif x == 2:
-    img = Image.open("offthewall.jpg")
-    play("offthewall.mp3")
-    img.show()
-elif x == 3:
-    img = Image.open("j.jpeg")
-    play("rockmyworld.mp3")
-    img.show()
+ttk.Button(frm, text = "Bad",
+           command=lambda: play("bad.mp3", "bad.jpg")).grid(column=0, row=1)
+ttk.Button(frm, text = 'Off the Wall',
+           command = lambda : play("offthewall.mp3", "offthewall.jpg")).grid(column=0, row=2)
+ttk.Button(frm, text = 'Rock my World',
+           command = lambda : play("rockmyworld.mp3", "rockmyworld.jpg")).grid(column=0, row=3)
+
+
+
+
+# songs = ["bad.mp3", "offthewall.mp3", "rockmyworld.mp3"]
+# for i in range(len(songs)):
+#     print(f'{songs[i]} {i+1}')
+#     label = tk.Label(window, )
+
+# x = int(input('Select a song '))
+# if x == 1:
+#     img = Image.open("bad.jpg")
+#     img.show()
+#     play("bad.mp3")
+# elif x == 2:
+#     img = Image.open("offthewall.jpg")
+#     play("offthewall.mp3")
+#     img.show()
+# elif x == 3:
+#     img = Image.open("j.jpeg")
+#     play("rockmyworld.mp3")
+#     img.show()
 
 
 window.mainloop()
