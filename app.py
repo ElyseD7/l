@@ -8,6 +8,9 @@ from PIL import Image, ImageTk
 
 import tkinter as tk
 
+songs = ['bad.mp3', 'offthewall.mp3', 'rockmyworld.mp3']
+images = ['bad.jpg', 'offthewall.jpg', 'j.jpeg']
+
 def play(x, y):
     pygame.mixer.music.load(x)
     pygame.mixer.music.play()
@@ -17,6 +20,7 @@ def play(x, y):
     image_label.config(image=tk_img)
     image_label.image = tk_img
 
+current_index = 0
 
 def next_song():
     global current_index
@@ -37,7 +41,7 @@ image_label.pack(pady=10)
 
 frm = ttk.Frame(window, padding = 10)
 frm.pack()
-ttk.Label(frm, text = "Jackson").grid(column = 0, row = 1, pady = 5)
+ttk.Label(frm, text = "Jackson").grid(column = 0, row = 0, pady = 5)
 
 ttk.Button(frm, text = "Bad",
            command = lambda: play("bad.mp3", "bad.jpg")).grid(column=0, row=1, pady = 2)
