@@ -17,6 +17,13 @@ def play(x, y):
     image_label.config(image=tk_img)
     image_label.image = tk_img
 
+
+def next_song():
+    global current_index
+    current_index = (current_index + 1) % 3 # wrap around
+    song, img = 3[current_index]
+    play(song, img)
+
 window = tk.Tk()
 window.title("MP3 Player")
 window.geometry("400x400")
@@ -27,19 +34,20 @@ image_label = tk.Label(window)
 image_label.pack(pady=10)
 
 
+
 frm = ttk.Frame(window, padding = 10)
-frm.grid()
-ttk.Label(frm, text = "Jackson").grid(column = 0, row = 1)
-
-
-ttk.Button(frm, text = 'Michael Jackson').grid(column = 0, row = 0)
+frm.pack()
+ttk.Label(frm, text = "Jackson").grid(column = 0, row = 1, pady = 5)
 
 ttk.Button(frm, text = "Bad",
-           command=lambda: play("bad.mp3", "bad.jpg")).grid(column=0, row=1)
+           command = lambda: play("bad.mp3", "bad.jpg")).grid(column=0, row=1, pady = 2)
 ttk.Button(frm, text = 'Off the Wall',
-           command = lambda : play("offthewall.mp3", "offthewall.jpg")).grid(column=0, row=2)
+           command = lambda : play("offthewall.mp3", "offthewall.jpg")).grid(column=0, row=2, pady = 2)
 ttk.Button(frm, text = 'Rock my World',
-           command = lambda : play("rockmyworld.mp3", "rockmyworld.jpg")).grid(column=0, row=3)
+           command = lambda : play("rockmyworld.mp3", "j.jpeg")).grid(column=0, row=3, pady =2)
+
+ttk.Button(frm, text="Next Song", 
+           command=next_song).grid(column=0, row=4, pady=5)
 
 
 
