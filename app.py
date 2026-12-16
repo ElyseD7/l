@@ -24,9 +24,26 @@ current_index = 0
 
 def next_song():
     global current_index
-    current_index = (current_index + 1) % 3 # wrap around
-    song, img = 3[current_index]
+    current_index = (current_index + 1) % len(songs) # wrap around
+    song = songs[current_index]
+    img = images[current_index]
     play(song, img)
+
+def previous_song():
+    global current_index
+    current_index = (current_index - 1) % len(songs) # wrap around
+    song = songs[current_index ]
+    img = images[current_index ]
+    play(song, img)
+
+
+def pause():
+    global current_index
+    current_index = (current_index + 1) % len(songs) # wrap around
+    song = songs[current_index]
+    img = images[current_index]
+    play(song, img)
+
 
 window = tk.Tk()
 window.title("MP3 Player")
@@ -52,7 +69,8 @@ ttk.Button(frm, text = 'Rock my World',
 
 ttk.Button(frm, text="Next Song", 
            command=next_song).grid(column=0, row=4, pady=5)
-
+ttk.Button(frm, text="Previous song", 
+           command = previous_song).grid(column=0, row=5, pady=5)
 
 
 
