@@ -38,16 +38,13 @@ def previous_song():
 
 
 def pause():
-    global current_index
-    current_index = (current_index + 1) % len(songs) # wrap around
-    song = songs[current_index]
-    img = images[current_index]
-    play(song, img)
-
+    pygame.mixer.music.pause()
+def unpause():
+    pygame.mixer.music.unpause()
 
 window = tk.Tk()
 window.title("MP3 Player")
-window.geometry("400x400")
+window.geometry("500x700")
 
 tk.Label(window, text="MP3 Player", bg="lightblue", font=("Arial", 16)).pack(fill="x")
 
@@ -71,6 +68,12 @@ ttk.Button(frm, text="Next Song",
            command=next_song).grid(column=0, row=4, pady=5)
 ttk.Button(frm, text="Previous song", 
            command = previous_song).grid(column=0, row=5, pady=5)
+ttk.Button(frm, text="⏸", 
+           command = pause).grid(column=0, row=6, pady=5)
+ttk.Button(frm, text="⏯", 
+           command = unpause).grid(column=0, row=7, pady=5)
+
+
 
 
 
